@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j=0 the nonnegative formula is r/r=1. At j=−1 the negative branch has value zero.",
+      "clause": "catalan-power-coefficient",
+      "conclusion": "Each matrix entry is the coefficient of the corresponding degree in the convolution power, with negative degrees set to zero.",
+      "definitions": "In the nonnegative branch j.toNat is the original degree, and Nat.choose gives the binomial with upper index 2j+r. The quotient is rational.",
+      "dependencies": "This definition uses the Mathlib natural-number binomial coefficient, integer-to-natural conversion in the guarded branch, and rational arithmetic.",
+      "hypotheses": "The target always calls this definition with r=2k+1 and k≥1, so the denominator 2j+r is positive in the nonnegative branch.",
+      "nonvacuity": "The order-two example at k=2,m=0,n=0 uses both j=−1 and j=0 in the same matrix.",
+      "quantifiers": "Equation (1) applies to every positive power r and every nonnegative degree, with the index then extended to all integers.",
+      "scope_and_credit": "This is the known Catalan coefficient formula recorded in Cigler’s equation (1), together with the zero extension stated before equation (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mathlib’s Matrix.det_fin_zero gives determinant one at N=0, as stated next to equation (2).",
+      "clause": "hankel-determinant",
+      "conclusion": "The rational matrix determinant is the image of the original integer Hankel determinant under the canonical embedding into ℚ.",
+      "definitions": "Fin N lists the indices zero through N−1. The entry uses i+j+s in ℤ before applying the coefficient definition.",
+      "dependencies": "Matrix.of builds the square matrix over ℚ, and Mathlib’s determinant uses the indicated finite index type.",
+      "hypotheses": "The coefficient power is positive at every use in Conjecture 11. Shifts of either sign are admitted.",
+      "nonvacuity": "At N=1 the determinant is the only entry. For r=3 and shift 1 this entry is C₃,₁=3.",
+      "quantifiers": "Equation (2) uses an integer shift and exactly N row indices and N column indices for arbitrary nonnegative order N.",
+      "scope_and_credit": "This is equation (2) on p. 1 of Cigler’s preprint, with its accompanying empty determinant convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ranges include k=1, n=0, m=0, m=k, and m=k+1. Cigler’s three k=1 examples exhibit m=0,1,2.",
+      "clause": "parameter-range",
+      "conclusion": "Every admissible triple is required to satisfy the single identity stated under Conjecture 11.",
+      "definitions": "The odd power uses the parameter k from equation (17), and n is the index within the indicated order class.",
+      "dependencies": "The domain restrictions use ordinary natural-number order and do not assume a recurrence or generating function.",
+      "hypotheses": "The natural-number types enforce 0≤m and 0≤n. The arrows encode k≥1 and m≤k+1.",
+      "nonvacuity": "The triple (1,0,0) satisfies both explicit premises and produces the first displayed value 1.",
+      "quantifiers": "All triples of natural numbers k, m, n with 1≤k and m≤k+1 are quantified by the Lean binder.",
+      "scope_and_credit": "Cigler posed the identity for this odd-power family. Equation (15) already covers the first-power cases at shifts 1 and 2, with determinants 1 and n+1 respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=2,m=0 the shift is −1. For m=k and m=k+1 the shifts are 1 and 2. At n=0 the order is k.",
+      "clause": "power-shift-and-order",
+      "conclusion": "The left side evaluates Cigler’s determinant at orders congruent to k modulo 2k+1 with the requested integer displacement.",
+      "definitions": "The arguments to shiftedHankel are r=2k+1, s=m−k+1 in ℤ and N=(2k+1)n+k in ℕ, in that order.",
+      "dependencies": "The cast of m to ℤ fixes subtraction in the integer ring. The separate order expression uses only natural-number multiplication and addition.",
+      "hypotheses": "The power is positive and the order is at least k. The target imposes no nonnegativity condition on the shift.",
+      "nonvacuity": "At k=2,m=0,n=0 the determinant is D₅,₋₁(2), which equals −1 by the two-by-two determinant formula.",
+      "quantifiers": "The left side takes a determinant for every admissible k, m, and n, with the order ranging along a fixed residue class.",
+      "scope_and_credit": "The order class and shifts are those of Cigler’s p. 7 Conjecture 11. The m=0 specialization occurs earlier as the second line of (13).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m=0 both magnitude factors equal one. At m=k and m=k+1 the two factors retain their full respective powers.",
+      "clause": "closed-form",
+      "conclusion": "The product reproduces all three factors and their exponents from the display of Conjecture 11.",
+      "definitions": "The exponent k*n+k.choose 2 encodes kn+binomial(k,2). All three powers on the right have rational bases and natural exponents.",
+      "dependencies": "Natural-number binomial coefficients and rational exponentiation express the closed form. The proof imports the fixed CiglerEleven.result.",
+      "hypotheses": "The factors 2k+1 and n+1 are positive throughout the allowed domain, so the sign is supplied by the power of −1.",
+      "nonvacuity": "At k=1,m=2,n=0 the product is 9. At k=2,m=0,n=0 it is −1 from binomial(2,2)=1.",
+      "quantifiers": "The same k, m, and n occur on both sides, with both magnitude factors raised to the universally quantified exponent m.",
+      "scope_and_credit": "Cigler proposed the closed form. The m=0 case is credited to Theorem 3 and its cited prior work, and TrureTuring proves the entire frozen proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "64cd9f0808afd0b5c8577b681c40a938689f4d3f09b69d16d06ad16dac800bfa",
+  "repository": "lean4human/L4H-20261209-045228-1504-CiglerConjecture11",
+  "reviewer_operation": "site-review-WB9S2YZNe8qFeyFYPJHEpCfWQm16rsFUCLJMzTwMR5U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The p. 7 display of Conjecture 11 fixes one identity with a single inclusive range of m. The ambient odd-power family is the k≥1 family of equation (17), and the determinant sequence starts at zero as in Section 1 and the examples immediately below Conjecture 11. The audit covers the definitions in equations (1) and (2), the zero conventions, all three quantifiers, the power, shift and order on the left, and every factor on the right. The m=0 case is credited to Theorem 3 and its cited prior work. The nearby conjectures involve different orders, polynomial properties or generating functions.",
+  "source_digest": "1b405e9f51e2dc047f047c64cf25cb5d6ad8e9f77063f82c8f9906d95ffa0908",
+  "target_id": "proposition"
+}
