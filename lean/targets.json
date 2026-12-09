@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-045228-1504-CiglerConjecture11",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 1$, every integer $m$ with $0\\le m\\le k+1$, and every integer $n\\ge 0$, prove the identity.\n\n$$\nD_{2k+1,\\,m-k+1}\\bigl((2k+1)n+k\\bigr)\n=(-1)^{kn+\\binom{k}{2}}(2k+1)^m(n+1)^m.\n$$",
+          "title": "Cigler’s Conjecture 11 on shifted Hankel determinants of odd Catalan convolution powers",
+          "value": "The formula determines the sign and magnitude of these determinants on the size class k modulo 2k+1. For each k and m, removing the sign leaves an explicit polynomial of degree m in n, even when the shift is negative."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 1$、满足 $0\\le m\\le k+1$ 的每个整数 $m$，以及每个整数 $n\\ge 0$，证明下列恒等式。\n\n$$\nD_{2k+1,\\,m-k+1}\\bigl((2k+1)n+k\\bigr)\n=(-1)^{kn+\\binom{k}{2}}(2k+1)^m(n+1)^m.\n$$",
+          "title": "Cigler 猜想 11：卡塔兰数奇数次卷积幂的移位 Hankel 行列式",
+          "value": "该公式给出阶数模 $2k+1$ 余 $k$ 时行列式的符号与绝对值。固定 $k,m$ 并去掉符号后，得到关于 $n$ 的显式 $m$ 次多项式，即使移位为负也成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "arXiv:2308.07642v2, §2.2, p. 7, Conjecture 11. Definitions (1) and (2) are on p. 1. 第 2.2 节第 7 页猜想 11，定义见第 1 页式 (1) 和 (2)。",
+        "path": "README.md",
+        "prior_credit": "Johann Cigler posed the full identity. Its case m = 0 is already given by the second line of (13) in Theorem 3, which cites Johann Cigler and Christian Krattenthaler, Some determinants of path generating functions (2011), Corollaries 12 and 13. The fixed TrureTuring proof establishes the identity for the entire range 0 ≤ m ≤ k + 1.",
+        "revision": "7e0be726cbc5e4f8c11e1edbb86b4057c3d0e938",
+        "sha256": "1b405e9f51e2dc047f047c64cf25cb5d6ad8e9f77063f82c8f9906d95ffa0908"
+      },
+      "state": "preparing",
+      "target_digest": "264e62ef4ef3c64069ab8932e71d2baa2a54e1591a9b8e35a3edefe4efee67df"
+    }
+  }
 }
