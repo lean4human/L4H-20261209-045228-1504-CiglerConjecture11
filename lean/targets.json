@@ -24,6 +24,30 @@
           "value": "该公式给出阶数模 $2k+1$ 余 $k$ 时行列式的符号与绝对值。固定 $k,m$ 并去掉符号后，得到关于 $n$ 的显式 $m$ 次多项式，即使移位为负也成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The shifts at m=0, m=k, and m=k+1 are 1−k, 1, and 2. At k≥2 the m=0 shift is negative. The target permits n=0, where the order is k. The separate determinant definition gives one at order zero.",
+        "correspondence": {
+          "conclusion": "The determinant of order (2k+1)n+k at shift m−k+1 equals (−1) to the power kn+binomial(k,2) times the two stated m-th powers.",
+          "correspondence": "Natural-number casts preserve the nonnegative parameters, and the casts of matrix indices into ℤ preserve the signed shift. Evaluating over ℚ preserves the equality of determinants of the integer Catalan convolution coefficients.",
+          "definitions": "The coefficient is equation (1) for a positive power and nonnegative integer index, extended by zero at negative indices. The determinant uses the shifted coefficients in equation (2) with rows and columns indexed from zero.",
+          "hypotheses": "Section 2 introduces the odd-power parameter k≥1 for formula (17). Conjecture 11 states 0≤m≤k+1 and gives examples indexed by n≥0. Lean uses natural numbers and the two displayed upper and lower bounds on k and m.",
+          "reviewer": "site-review-WB9S2YZNe8qFeyFYPJHEpCfWQm16rsFUCLJMzTwMR5U",
+          "scope": "This is the full identity of Conjecture 11 in the fixed preprint, including m=0 and the shifts 1 and 2. Section 2 treats the odd-power family beginning at r=3. At r=1, equation (15) already gives 1 at shift 1 and n+1 at shift 2.",
+          "source_statement": "Johann Cigler, arXiv:2308.07642v2, Section 2.2, p. 7, Conjecture 11. Section 1, p. 1, equations (1) and (2) define its coefficients and determinants."
+        },
+        "dependencies": "The frozen target imports Mathlib determinant, natural-number binomial coefficient and rational definitions. The reference proof is independently elaborated from the pinned TrureTuring declaration, whose proposition is definitionally equal to the target.",
+        "domains": "The parameters k, m, n and the order are natural numbers. The coefficient index and shift are integers. All relevant powers r=2k+1 are positive and the coefficient quotient and determinant are formed in ℚ.",
+        "evidence": {
+          "audit_sha256": "f0152cc7601eccafaa8549a1dcecdaa4f0402b8808132cb458f74166047663e6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "64cd9f0808afd0b5c8577b681c40a938689f4d3f09b69d16d06ad16dac800bfa"
+        },
+        "nonvacuity": "For (k,m,n)=(1,0,0) the matrix is [C₃,₀]=[1]. At (1,2,0) its only entry is C₃,₂=9. At (2,0,0) the matrix [[0,1],[1,5]] has determinant −1, exercising the negative-index branch.",
+        "preparer": "site-publication-7e0be726cbc5e4f8c11e1edbb86b4057c3d0e938",
+        "reviewer": "site-review-WB9S2YZNe8qFeyFYPJHEpCfWQm16rsFUCLJMzTwMR5U",
+        "source_sha256": "1b405e9f51e2dc047f047c64cf25cb5d6ad8e9f77063f82c8f9906d95ffa0908",
+        "target_digest": "264e62ef4ef3c64069ab8932e71d2baa2a54e1591a9b8e35a3edefe4efee67df"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "7e0be726cbc5e4f8c11e1edbb86b4057c3d0e938",
         "sha256": "1b405e9f51e2dc047f047c64cf25cb5d6ad8e9f77063f82c8f9906d95ffa0908"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "264e62ef4ef3c64069ab8932e71d2baa2a54e1591a9b8e35a3edefe4efee67df"
     }
   }

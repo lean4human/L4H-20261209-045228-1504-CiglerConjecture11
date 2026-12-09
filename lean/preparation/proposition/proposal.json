@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "C_{r,j}=\\begin{cases}\n\\dfrac{r}{2j+r}\\binom{2j+r}{j}, & j\\ge 0,\\\\\n0, & j<0.\n\\end{cases}",
+      "id": "catalan-power-coefficient",
+      "lean_fragment": "def CiglerConjecture11.catalanPowerCoeff (r : ℕ) (j : ℤ) : ℚ :=\n  if 0 ≤ j then\n    (r : ℚ) / (2 * (j.toNat : ℚ) + r) * ((2 * j.toNat + r).choose j.toNat : ℚ)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{r,s}(N)=\\det\\bigl(C_{r,i+j+s}\\bigr)_{0\\le i,j<N},\n\\qquad D_{r,s}(0)=1.",
+      "id": "hankel-determinant",
+      "lean_fragment": "def CiglerConjecture11.shiftedHankel (r : ℕ) (s : ℤ) (N : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin N => catalanPowerCoeff r ((i : ℤ) + j + s)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 1$, every integer $m$ with $0\\le m\\le k+1$, and every integer $n\\ge 0$, prove the identity.",
+      "id": "parameter-range",
+      "lean_fragment": "∀ k m n : ℕ, 1 ≤ k → m ≤ k + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_{2k+1,\\,m-k+1}\\bigl((2k+1)n+k\\bigr)",
+      "id": "power-shift-and-order",
+      "lean_fragment": "CiglerConjecture11.shiftedHankel (2 * k + 1) ((m : ℤ) - k + 1) ((2 * k + 1) * n + k) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=(-1)^{kn+\\binom{k}{2}}(2k+1)^m(n+1)^m.",
+      "id": "closed-form",
+      "lean_fragment": "(-1) ^ (k * n + k.choose 2) * ((2 * k + 1 : ℕ) : ℚ) ^ m * ((n + 1 : ℕ) : ℚ) ^ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7e0be726cbc5e4f8c11e1edbb86b4057c3d0e938",
+  "reading": {
+    "en": {
+      "contribution": "The formula gives an explicit sign and magnitude for the entire shift range 1−k through 2. For fixed k and m, the magnitude is the polynomial (2k+1)^m(n+1)^m of degree m in n.",
+      "credit": "Johann Cigler posed the full identity in Section 2.2, Conjecture 11, of arXiv:2308.07642v2 (2023). Theorem 3, equation (13), already gives m=0 and cites Corollaries 12 and 13 of Johann Cigler and Christian Krattenthaler’s Some determinants of path generating functions (2011). The full formal proof is TrureTuring’s CiglerEleven.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Cigler studies Hankel determinants formed from powers of the Catalan generating series. For each odd power 2k+1, Conjecture 11 selects determinant orders congruent to k modulo 2k+1 and varies the shift.",
+      "statement": "For every integer $k\\ge 1$, every integer $m$ with $0\\le m\\le k+1$, and every integer $n\\ge 0$, prove the identity.\n\n$$\nD_{2k+1,\\,m-k+1}\\bigl((2k+1)n+k\\bigr)\n=(-1)^{kn+\\binom{k}{2}}(2k+1)^m(n+1)^m.\n$$",
+      "title": "Cigler’s Conjecture 11 on shifted Hankel determinants of odd Catalan convolution powers"
+    },
+    "zh": {
+      "contribution": "恒等式给出移位从 1−k 到 2 的全部行列式的符号和绝对值。固定 k 和 m 后，绝对值是关于 n 的 m 次多项式 (2k+1)^m(n+1)^m。",
+      "credit": "Johann Cigler 在 2023 年的 arXiv:2308.07642v2 第 2.2 节猜想 11 提出完整恒等式。定理 3 的式 (13) 已给出 m=0，并引用 Johann Cigler 与 Christian Krattenthaler 2011 年论文 Some determinants of path generating functions 的推论 12、13。完整形式化证明见 TrureTuring 固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 CiglerEleven.result。",
+      "motivation": "Cigler 研究从卡塔兰生成函数的各次幂构造的 Hankel 行列式。猜想 11 对给定奇数次幂 2k+1，考察行列式阶数模 2k+1 余 k 时随移位变化的情形。",
+      "statement": "对每个整数 $k\\ge 1$、满足 $0\\le m\\le k+1$ 的每个整数 $m$，以及每个整数 $n\\ge 0$，证明下列恒等式。\n\n$$\nD_{2k+1,\\,m-k+1}\\bigl((2k+1)n+k\\bigr)\n=(-1)^{kn+\\binom{k}{2}}(2k+1)^m(n+1)^m.\n$$",
+      "title": "Cigler 猜想 11：卡塔兰数奇数次卷积幂的移位 Hankel 行列式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-045228-1504-CiglerConjecture11",
+  "review_scope": {
+    "boundary_cases": "The shifts at m=0, m=k, and m=k+1 are 1−k, 1, and 2. At k≥2 the m=0 shift is negative. The target permits n=0, where the order is k. The separate determinant definition gives one at order zero.",
+    "correspondence": {
+      "conclusion": "The determinant of order (2k+1)n+k at shift m−k+1 equals (−1) to the power kn+binomial(k,2) times the two stated m-th powers.",
+      "correspondence": "Natural-number casts preserve the nonnegative parameters, and the casts of matrix indices into ℤ preserve the signed shift. Evaluating over ℚ preserves the equality of determinants of the integer Catalan convolution coefficients.",
+      "definitions": "The coefficient is equation (1) for a positive power and nonnegative integer index, extended by zero at negative indices. The determinant uses the shifted coefficients in equation (2) with rows and columns indexed from zero.",
+      "hypotheses": "Section 2 introduces the odd-power parameter k≥1 for formula (17). Conjecture 11 states 0≤m≤k+1 and gives examples indexed by n≥0. Lean uses natural numbers and the two displayed upper and lower bounds on k and m.",
+      "reviewer": "site-review-WB9S2YZNe8qFeyFYPJHEpCfWQm16rsFUCLJMzTwMR5U",
+      "scope": "This is the full identity of Conjecture 11 in the fixed preprint, including m=0 and the shifts 1 and 2. Section 2 treats the odd-power family beginning at r=3. At r=1, equation (15) already gives 1 at shift 1 and n+1 at shift 2.",
+      "source_statement": "Johann Cigler, arXiv:2308.07642v2, Section 2.2, p. 7, Conjecture 11. Section 1, p. 1, equations (1) and (2) define its coefficients and determinants."
+    },
+    "dependencies": "The frozen target imports Mathlib determinant, natural-number binomial coefficient and rational definitions. The reference proof is independently elaborated from the pinned TrureTuring declaration, whose proposition is definitionally equal to the target.",
+    "domains": "The parameters k, m, n and the order are natural numbers. The coefficient index and shift are integers. All relevant powers r=2k+1 are positive and the coefficient quotient and determinant are formed in ℚ.",
+    "nonvacuity": "For (k,m,n)=(1,0,0) the matrix is [C₃,₀]=[1]. At (1,2,0) its only entry is C₃,₂=9. At (2,0,0) the matrix [[0,1],[1,5]] has determinant −1, exercising the negative-index branch.",
+    "preparer": "site-publication-7e0be726cbc5e4f8c11e1edbb86b4057c3d0e938",
+    "reviewer": "site-review-WB9S2YZNe8qFeyFYPJHEpCfWQm16rsFUCLJMzTwMR5U",
+    "source_sha256": "1b405e9f51e2dc047f047c64cf25cb5d6ad8e9f77063f82c8f9906d95ffa0908",
+    "target_digest": "264e62ef4ef3c64069ab8932e71d2baa2a54e1591a9b8e35a3edefe4efee67df"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "arXiv:2308.07642v2, §2.2, p. 7, Conjecture 11. Definitions (1) and (2) are on p. 1. 第 2.2 节第 7 页猜想 11，定义见第 1 页式 (1) 和 (2)。",
+    "path": "README.md",
+    "prior_credit": "Johann Cigler posed the full identity. Its case m = 0 is already given by the second line of (13) in Theorem 3, which cites Johann Cigler and Christian Krattenthaler, Some determinants of path generating functions (2011), Corollaries 12 and 13. The fixed TrureTuring proof establishes the identity for the entire range 0 ≤ m ≤ k + 1.",
+    "revision": "7e0be726cbc5e4f8c11e1edbb86b4057c3d0e938",
+    "sha256": "1b405e9f51e2dc047f047c64cf25cb5d6ad8e9f77063f82c8f9906d95ffa0908"
+  },
+  "source_digest": "1b405e9f51e2dc047f047c64cf25cb5d6ad8e9f77063f82c8f9906d95ffa0908",
+  "sources": {
+    "README.md": {
+      "sha256": "1b405e9f51e2dc047f047c64cf25cb5d6ad8e9f77063f82c8f9906d95ffa0908"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Rat.Defs\n\n/-- The coefficient of degree `j` in the `r`th Catalan power, extended by zero. -/\ndef CiglerConjecture11.catalanPowerCoeff (r : ℕ) (j : ℤ) : ℚ :=\n  if 0 ≤ j then\n    (r : ℚ) / (2 * (j.toNat : ℚ) + r) * ((2 * j.toNat + r).choose j.toNat : ℚ)\n  else 0\n\n/-- The order-`N` Hankel determinant of the Catalan power with integer shift `s`. -/\ndef CiglerConjecture11.shiftedHankel (r : ℕ) (s : ℤ) (N : ℕ) : ℚ :=\n  (Matrix.of fun i j : Fin N => catalanPowerCoeff r ((i : ℤ) + j + s)).det\n\n/-- Johann Cigler, arXiv:2308.07642v2, §2.2, Conjecture 11. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k m n : ℕ, 1 ≤ k → m ≤ k + 1 →\n    CiglerConjecture11.shiftedHankel (2 * k + 1) ((m : ℤ) - k + 1) ((2 * k + 1) * n + k) =\n      (-1) ^ (k * n + k.choose 2) * ((2 * k + 1 : ℕ) : ℚ) ^ m * ((n + 1 : ℕ) : ℚ) ^ m\n",
+    "state": "preparing",
+    "target_digest": "264e62ef4ef3c64069ab8932e71d2baa2a54e1591a9b8e35a3edefe4efee67df"
+  },
+  "target_id": "proposition"
+}
